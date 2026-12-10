@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  form {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  h2 { text-align: center; }
+  label { font-weight: bold; display: block; margin-top: 15px; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+  .gender-group { margin-top: 5px; }
+  .gender-group label { font-weight: normal; display: inline; margin-right: 15px; }
+  .error { color: red; font-size: 13px; margin-top: 3px; display: block; }
+  button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-top: 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover { background: #0056b3; }
+  #success { color: green; text-align: center; margin-top: 15px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<form id="myForm" onsubmit="return validateForm()">
+
+  <h2>User Registration Form</h2>
+
+  <!-- NAME -->
+  <label for="name">Full Name:</label>
+  <input type="text" id="name" placeholder="Enter your full name">
+  <span class="error" id="nameError"></span>
+
+  <!-- GENDER -->
+  <label>Gender:</label>
+  <div class="gender-group">
+    <input type="radio" name="gender" value="Male" id="male"> <label for="male">Male</label>
+    <input type="radio" name="gender" value="Female" id="female"> <label for="female">Female</label>
+    <input type="radio" name="gender" value="Other" id="other"> <label for="other">Other</label>
+  </div>
+  <span class="error" id="genderError"></span>
+
+  <!-- ADDRESS -->
+  <label for="address">Address:</label>
+  <textarea id="address" rows="3" placeholder="Enter your full address"></textarea>
+  <span class="error" id="addressError"></span>
+
+  <!-- EMAIL -->
+  <label for="email">Email ID:</label>
+  <input type="email" id="email" placeholder="example@gmail.com">
+  <span class="error" id="emailError"></span>
+
+  <!-- PHONE -->
+  <label for="phone">Phone Number:</label>
+  <input type="tel" id="phone" placeholder="Enter 10 digit mobile number" maxlength="10">
+  <span class="error" id="phoneError"></span>
+
+  <button type="submit">Submit</button>
+  <p id="success"></p>
+
+</form>
+
+<script>
+function validateForm() {
+  // Clear old errors
+  document.getElementById("nameError").innerHTML = "";
+  document.getElementById("genderError").innerHTML = "";
+  document.getElementById("addressError").innerHTML = "";
+  document.getElementById("emailError").innerHTML = "";
+  document.getElementById("phoneError").innerHTML = "";
+  document.getElementById("success").innerHTML = "";
+
+  let isValid = true;
+
+  // Get values
+  let name = document.getElementById("name").value.trim();
+  let address = document.getElementById("address").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let gender = document.querySelector('input[name="gender"]:checked');
+
+  // 1. NAME Validation - only letters and spaces, min 3 chars
+  let namePattern = /^[A-Za-z ]+$/;
+  if (name === "") {
+    document.getElementById("nameError").innerHTML = "Please enter your name";
+    isValid = false;
+  } else if (name.length < 3) {
+    document.getElementById("nameError").innerHTML = "Name must be at least 3 characters";
+    isValid = false;
+  } else if (!namePattern.test(name)) {
+    document.getElementById("nameError").innerHTML = "Name should contain only letters";
+    isValid = false;
+  }
+
+  // 2. GENDER Validation
+  if (!gender) {
+    document.getElementById("genderError").innerHTML = "Please select your gender";
+    isValid = false;
+  }
+
+  // 3. ADDRESS Validation
+  if (address === "") {
+    document.getElementById("addressError").innerHTML = "Please enter your address";
+    isValid = false;
+  } else if (address.length < 10) {
+    document.getElementById("addressError").innerHTML = "Address must be at least 10 characters";
+    isValid = false;
+  }
+
+  // 4. EMAIL Validation
+  let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  if (email === "") {
+    document.getElementById("emailError").innerHTML = "Please enter your email ID";
+    isValid = false;
+  } else if (!emailPattern.test(email)) {
+    document.getElementById("emailError").innerHTML = "Please enter a valid email ID";
+    isValid = false;
+  }
+
+  // 5. PHONE Validation - exactly 10 digits, starts with 6-9 (Indian format)
+  let phonePattern = /^[6-9][0-9]{9}$/;
+  if (phone === "") {
+    document.getElementById("phoneError").innerHTML = "Please enter your phone number";
+    isValid = false;
+  } else if (!phonePattern.test(phone)) {
+    document.getElementById("phoneError").innerHTML = "Enter a valid 10-digit mobile number";
+    isValid = false;
+  }
+
+  // If all valid, show success message
+  if (isValid) {
+    document.getElementById("success").innerHTML = "Form submitted successfully! Welcome, " + name;
+    // To actually send data to server, remove the line below
+    // and let the form submit normally
+    return false; // Prevents page reload for demo
+  }
+
+  return false; // Stop form from submitting if invalid
+}
+</script>
+
+</body>
+</html>
